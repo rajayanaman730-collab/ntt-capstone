@@ -1,0 +1,11 @@
+# Symbol Table (Labels and Variables)
+Symbol               Address (Decimal)    Address (Hex)
+-------------------------------------------------------
+MAIN_LOOP            0                    0x0000
+SET_BLACK            8                    0x0008
+START_DRAW           10                   0x000A
+color                16                   0x0010
+row_counter          17                   0x0011
+row_start            18                   0x0012
+pixel_ptr            19                   0x0013
+ROW_LOOP             20                   0x0014

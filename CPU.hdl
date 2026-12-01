@@ -1,0 +1,82 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/05/CPU.hdl
+
+/**
+ * The Hack CPU (Central Processing unit), consisting of an ALU,
+ * two registers named A and D, and a program counter named PC.
+ * The CPU is designed to fetch and execute instructions written in 
+ * the Hack machine language.
+ */
+
+CHIP CPU {
+
+    IN  inM[16],         // M value input  (M = contents of RAM[A])
+        instruction[16], // Instruction for execution
+        reset;           // Signals whether to re-start the current
+                         // program (reset==1) or continue executing
+                         // the current program (reset==0).
+
+    OUT outM[16],        // M value output
+        writeM,          // Write to M? 
+        addressM[15],    // Address in data memory (of M)
+        pc[15];          // address of next instruction
+
+    PARTS:
+    // Determine instruction type
+    // instruction[15] == 0: A-instruction, 1: C-instruction
+    Not(in=instruction[15], out=isAInstr);
+    Not(in=isAInstr, out=isCInstr);
+
+    // A register input multiplexer: selects between instruction and ALU output
+    Mux16(a=instruction, b=aluOut, sel=instruction[15], out=inA);
+
+    // A register load: if A-instruction OR (C-instruction and dest bit instruction[5])
+    And(a=isCInstr, b=instruction[5], out=destA);
+    Or(a=isAInstr, b=destA, out=loadA);
+    ARegister(in=inA, load=loadA, out=outA, out[0..14]=addressM);
+
+    // Select between A register and inM (a-bit = instruction[12])
+    Mux16(a=outA, b=inM, sel=instruction[12], out=aluInputY);
+
+    // D register load: if C-instruction and dest bit instruction[4]
+    And(a=isCInstr, b=instruction[4], out=loadD);
+    DRegister(in=aluOut, load=loadD, out=outD);
+
+    // ALU execution
+    ALU(x=outD, y=aluInputY,
+        zx=instruction[11],
+        nx=instruction[10],
+        zy=instruction[9],
+        ny=instruction[8],
+        f=instruction[7],
+        no=instruction[6],
+        out=aluOut,
+        out=outM,
+        zr=zr,
+        ng=ng);
+
+    // writeM logic: C-instruction and dest bit instruction[3]
+    And(a=isCInstr, b=instruction[3], out=writeM);
+
+    // Jump condition evaluation
+    // ng: out < 0, zr: out == 0
+    Or(a=zr, b=ng, out=zrOrNg);
+    Not(in=zrOrNg, out=pos); // pos = out > 0
+
+    // j1 (instruction[2]): jump if ng
+    And(a=instruction[2], b=ng, out=j1AndNg);
+    // j2 (instruction[1]): jump if zr
+    And(a=instruction[1], b=zr, out=j2AndZr);
+    // j3 (instruction[0]): jump if pos
+    And(a=instruction[0], b=pos, out=j3AndPos);
+
+    Or(a=j1AndNg, b=j2AndZr, out=j12);
+    Or(a=j12, b=j3AndPos, out=jumpCond);
+    And(a=isCInstr, b=jumpCond, out=pcLoad);
+
+    // PC: load if jump condition met, else increment
+    Not(in=pcLoad, out=pcInc);
+    PC(in=outA, load=pcLoad, inc=pcInc, reset=reset, out[0..14]=pc);
+}

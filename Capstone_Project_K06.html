@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Capstone Project: Make the Computer Draw a Box (K = 124)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 22mm 20mm 22mm;
+  }
+  body {
+    font-family: "Linux Libertine", "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #111;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .title {
+    font-size: 17pt;
+    font-weight: bold;
+    margin-bottom: 4px;
+    letter-spacing: 0.2px;
+  }
+  .subtitle {
+    font-size: 10.5pt;
+    color: #222;
+    margin-bottom: 4px;
+  }
+  .meta-line {
+    font-size: 9.5pt;
+    font-style: italic;
+    color: #333;
+  }
+  hr.divider {
+    border: none;
+    border-top: 0.8pt solid #222;
+    margin-top: 10px;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    color: #111;
+  }
+  p {
+    margin-top: 0;
+    margin-bottom: 7px;
+    text-align: justify;
+  }
+  .highlight-box {
+    background-color: #eaf1f8;
+    border: 1px solid #c9d8e8;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin: 8px 0 12px 0;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .hint-box {
+    background-color: #f0f7fb;
+    border-left: 3.5px solid #006699;
+    padding: 7px 11px;
+    margin: 8px 0 12px 0;
+    font-size: 9.8pt;
+    line-height: 1.4;
+  }
+  ul {
+    margin-top: 3px;
+    margin-bottom: 8px;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 4px;
+    text-align: justify;
+  }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    background-color: #f3f3f3;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0 14px 0;
+    font-size: 10pt;
+  }
+  th, td {
+    border-top: 0.8pt solid #333;
+    border-bottom: 0.8pt solid #333;
+    padding: 6px 10px;
+    text-align: left;
+  }
+  th {
+    font-weight: bold;
+    background-color: #f7f9fa;
+  }
+  .table-active-row {
+    background-color: #eaf3ff;
+    font-weight: 600;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .footer-page {
+    text-align: center;
+    font-size: 9.5pt;
+    margin-top: 25px;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="title">Capstone Project: Make the Computer Draw a Box</div>
+    <div class="subtitle">Nand to Tetris – I (ETCCNT301) — School of Engineering &amp; Technology, K.R. Mangalam University</div>
+    <div class="meta-line">Marks: 10 — Individual work — COs: CO1–CO4 — Personalized for Roll No. Ending in: <strong>K = 06</strong></div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>1. The idea in one line</h2>
+  <p>You will make the Hack computer <strong>show a black box on the screen while a key is pressed</strong>. You will do it in three small parts, using what you learned in the course.</p>
+
+  <div class="highlight-box">
+    <strong>Personal number K = 06</strong> (e.g. roll number ending in 06 gives K = 06). The box position and one assembler feature depend on K, so every student’s work is a little different. Write your K on the first page of your report.<br>
+    • <strong>K mod 3 = 6 mod 3 = 0</strong> &nbsp;⇒&nbsp; Extra Assembler Feature: <em>Save all labels and variables with their addresses in symbols.txt</em><br>
+    • <strong>K mod 4 = 6 mod 4 = 2</strong> &nbsp;⇒&nbsp; Box Width = 16 × ((2) + 1) = <strong>48 pixels (3 words from left edge)</strong><br>
+    • <strong>Starting Row = Row K = Row 6</strong> &nbsp;⇒&nbsp; Screen Base Address = <code>SCREEN + 32 * 6 = 16384 + 192 = 16576</code>
+  </div>
+
+  <h2>2. Part A – Build the computer</h2>
+  <ul>
+    <li>Join your lab chips (gates, ALU, registers, RAM, PC) into <code>CPU.hdl</code>, <code>Memory.hdl</code> and <code>Computer.hdl</code>.</li>
+    <li>Check them with the official test files (<code>CPU.tst</code>, <code>Memory.tst</code>, <code>ComputerAdd.tst</code>, <code>ComputerMax.tst</code>, <code>ComputerRect.tst</code>) and take a screenshot of each result.</li>
+    <li>If one of your older chips does not work, you may use the built-in chip, but mention it in your report.</li>
+  </ul>
+
+  <h2>3. Part B – Write a small assembler in Python</h2>
+  <p>The assembler turns a Hack program (<code>.asm</code>) into 0s and 1s (<code>.hack</code>).</p>
+  <ul>
+    <li><strong>First reading:</strong> remove comments and blank lines, and note where each label like <code>(LOOP)</code> is.</li>
+    <li><strong>Second reading:</strong> turn every line into 16 bits. New variables get RAM addresses 16, 17, 18 and so on.</li>
+    <li>Test on <code>Add.asm</code>, <code>Max.asm</code>, <code>Rect.asm</code> and <code>Pong.asm</code>. The output must match the official assembler.</li>
+    <li><strong>One extra feature, based on K:</strong></li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">K mod 3</th>
+        <th>Extra feature</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="table-active-row">
+        <td><strong>0 (Selected for K = 06)</strong></td>
+        <td><strong>Save all labels and variables with their addresses in <code>symbols.txt</code>.</strong></td>
+      </tr>
+      <tr style="color: #666;">
+        <td>1</td>
+        <td>For a wrong line, print a clear message with the line number (e.g. Line 7: invalid instruction) instead of crashing.</td>
+      </tr>
+      <tr style="color: #666;">
+        <td>2</td>
+        <td>Print a warning if the same label is written twice.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Part C – Write the box program</h2>
+  <p>Write <code>Box.asm</code> in Hack assembly. While any key is pressed, a black box appears. When the key is released, the box disappears.</p>
+  <ul>
+    <li><strong>Your box (for K = 06):</strong> starts at <strong>row 6</strong>, is <strong>20 rows tall</strong> (row 6 to 25), and is <strong>48 pixels wide</strong> (16 × ((6 mod 4) + 1) = 16 × 3 = 48 pixels, or 3 16-bit words) from the left edge.</li>
+    <li>Convert it with your own assembler from Part B (not the official one), run it in the CPU Emulator, and take a screenshot of your box.</li>
+  </ul>
+
+  <div class="hint-box">
+    <strong>Hint:</strong> One screen row = 32 words, and one word = 16 pixels. Row <em>r</em> starts at address <code>SCREEN + 32*r</code>. For K = 06, Row 6 starts at <code>16384 + 192 = 16576</code>. This is the Coursera <code>Fill.asm</code> program, drawn on a smaller area. Build it in small steps: one dash → wider dash (3 words) → box with a loop (20 rows) → add the key check.
+  </div>
+
+  <h2>5. What to submit</h2>
+  <ol style="margin-top: 3px; padding-left: 20px;">
+    <li><strong>GitHub:</strong> a <code>capstone/</code> folder in your existing lab repository with the HDL files, <code>assembler.py</code>, <code>Box.asm</code>, <code>Box.hack</code>, and <code>symbols.txt</code>.</li>
+    <li><strong>Short report (3–4 pages) on ZOSIMA:</strong> name, roll no., K, box size, test screenshots, a screenshot of the box, and one paragraph about one mistake you fixed.</li>
+  </ol>
+
+  <h2>6. Viva (5 minutes)</h2>
+  <p>You will open your own files, explain them, and make one small change on the spot (for example, moving the box down or changing width). If you cannot explain a part, marks for that part may not be given.</p>
+
+  <div class="footer-page">1</div>
+
+  <div class="page-break"></div>
+
+  <div class="header">
+    <div class="title" style="font-size: 15pt;">Marks Distribution &amp; Summary (K = 06)</div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>7. Marks (10)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Part</th>
+        <th style="width: 25%; text-align: right;">Marks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A. Computer passes the official tests</td>
+        <td style="text-align: right;">2.5</td>
+      </tr>
+      <tr>
+        <td>B. Assembler gives correct output (2.5) + extra feature for your K (0.5) [symbols.txt]</td>
+        <td style="text-align: right;">3.0</td>
+      </tr>
+      <tr>
+        <td>C. Correct box for your K (Row 6, 20 high, 48px wide), made with your own assembler</td>
+        <td style="text-align: right;">2.5</td>
+      </tr>
+      <tr>
+        <td>Viva</td>
+        <td style="text-align: right;">2.0</td>
+      </tr>
+      <tr style="font-weight: bold; background-color: #f7f9fa;">
+        <td>Total</td>
+        <td style="text-align: right;">10.0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>8. Quick Reference Card for Student (K = 06)</h2>
+  <table>
+    <tbody>
+      <tr>
+        <td style="width: 35%; font-weight: bold; background-color: #fafbfc;">Personal Number (K)</td>
+        <td><strong>06</strong></td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; background-color: #fafbfc;">Assembler Extra Feature (K mod 3)</td>
+        <td><strong>K mod 3 = 0</strong>: Output <code>symbols.txt</code> containing all symbols &amp; variables with addresses.</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; background-color: #fafbfc;">Box Starting Row</td>
+        <td><strong>Row 6</strong> (Address: <code>16576</code> = <code>16384 + 192</code>)</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; background-color: #fafbfc;">Box Dimensions</td>
+        <td><strong>Height: 20 rows</strong> (Row 6 to Row 25) &times; <strong>Width: 48 pixels</strong> (3 consecutive words: Col 0, 1, 2)</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; background-color: #fafbfc;">Key Interaction</td>
+        <td><code>RAM[24576] != 0</code> (Key pressed) &rarr; Fill <code>-1</code> (Black)<br><code>RAM[24576] == 0</code> (Key released) &rarr; Fill <code>0</code> (White)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-page">2</div>
+
+</body>
+</html>
